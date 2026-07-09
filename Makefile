@@ -1,26 +1,31 @@
 # Variables
-CXX = g++                   # Especifica el compilador
-CXXFLAGS = -Wall -std=c++11  -I/usr/include/nlohmann # Opciones del compilador: -Wall para las advertencias y -std=c++11 para usar C++11
-LIBS = -lcurl                # Especifica que se debe enlazar la biblioteca curl
-
+CXX = g++
+CXXFLAGS = -Wall -std=c++11
+LIBS = -lcurl
 
 # Nombre del ejecutable
-TARGET = programa
+TARGET = nutricion
 
 # Archivos fuente
-SRCS = main.cpp
+SRCS = main.cpp ApiClient.cpp NutritionAPI.cpp RecipeParser.cpp
 
-# Archivos objeto (se generan automáticamente a partir de SRCS)
+# Archivos objeto
 OBJS = $(SRCS:.cpp=.o)
 
-# Regla principal: compilar todo
+# Regla principal
 $(TARGET): $(OBJS)
-	$(CXX) -o $(TARGET) $(OBJS) $(LIBS)   # Enlaza los objetos y la biblioteca curl
+	$(CXX) -o $(TARGET) $(OBJS) $(LIBS)
 
-# Regla para compilar archivos .cpp a archivos .o
+# Regla para compilar .cpp a .o
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Limpieza de archivos generados (.o y el ejecutable)
+# Limpieza
 clean:
 	rm -f $(OBJS) $(TARGET)
+
+# Regla para ejecutar
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: clean run
