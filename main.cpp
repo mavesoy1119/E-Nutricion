@@ -1,96 +1,62 @@
-/*
-    Proyecto: Nutricion
-    Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
-    Universidad del Valle
-
-    Descripción:
-    Este proyecto permite trabajar con:
-    Uso de clases 
-    Uso de bibliotecas
-    Uso de APIs
-    Reutilización de código
-    Software modular y compatibles con otro software
-
-    
-
-    Autor: Victor Bucheli
-    Correo: victor.bucheli@correounivalle.edu.co
-    Fecha: Octubre 2024
-*/
+/**
+ * Proyecto: Nutricion
+ * Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+ * Universidad del Valle
+ *
+ * Descripción:
+ * Este proyecto permite trabajar con:
+ * - Uso de clases
+ * - Uso de bibliotecas (curl)
+ * - Uso de APIs (Edamam)
+ * - Reutilización de código
+ * - Software modular y compatible con otro software
+ *
+ * Autor: [Tu Nombre]
+ * Fecha: [Fecha Actual]
+ */
 
 #include <iostream>
-#include <curl/curl.h>
 #include <string>
-#include <iomanip>
-#include <sstream>
-// Función de traduce un string en urlencoded
-std::string urlEncode(const std::string& value) {
-    std::ostringstream encoded;
-    encoded << std::hex << std::uppercase;
+#include "NutritionAPI.h"
+#include "RecipeParser.h"
 
-    for (unsigned char c : value) {
-        // Si es alfanumérico, guión, subrayado o punto, lo dejamos sin cambios
-        if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
-            encoded << c;
-        } else {
-            // Si no, lo convertimos a %XX
-            encoded << '%' << std::setw(2) << int(c);
-        }
-    }
-
-    return encoded.str();
-}
-
-// Función de callback para manejar la respuesta
-size_t WriteCallback(void* contents, size_t size, size_t nmemb, std::string* response) {
-    size_t totalSize = size * nmemb;
-    response->append((char*)contents, totalSize);
-    return totalSize;
-}
-int main()
-{
-    //Ejemplo de receta: 1 cup rice, 10 oz chickpeas
-    std::string receta;
-    std::string response;
-   
-    // Solicitar datos del usuario
-    std::cout << "Ingrese la receta: ";
-    getline(std::cin, receta);
-    std::cout<<receta<<std::endl;
-    CURL* curl;
-    CURLcode res;
+int main() {
+    // Credenciales de la API
+    const std::string APP_ID = "66c863b9";
+    const std::string APP_KEY = "3b797da8030d8bbace629fccab47de17";
     
-    // Tu Application ID y Key
-    std::string app_id = "66c863b9";
-    std::string app_key = "3b797da8030d8bbace629fccab47de17";
+    std::cout << "=== e-nutrición - Calculadora de Calorías ===" << std::endl;
+    std::cout << "Ingrese una receta en inglés (ej: 1 cup rice, 10 oz chickpeas):" << std::endl;
+    std::cout << "> ";
     
-    // URL de la API con parámetros
-    std::string url = "https://api.edamam.com/api/nutrition-data?app_id=" + app_id + "&app_key=" + app_key + "&ingr="+urlEncode(receta);
-
-    // Inicializa curl
-    curl = curl_easy_init();
-    if(curl) {
-        // Configura la URL
-        curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
-
-        // Callback para almacenar la respuesta en una cadena
-        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteCallback);
-        curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
-
-        // Realiza la solicitud
-        res = curl_easy_perform(curl);
-
-        // Verifica el resultado
-        if(res != CURLE_OK) {
-            std::cerr << "curl_easy_perform() failed: " << curl_easy_strerror(res) << std::endl;
-        } else {
-            // Muestra la respuesta JSON de la API
-            std::cout << "Respuesta de la API: " << response << std::endl;
-        }
-
-        // Limpia la memoria
-        curl_easy_cleanup(curl);
+    std::string recipe_input;
+    std::getline(std::cin, recipe_input);
+    
+    // Procesar la entrada
+    std::string recipe = RecipeParser::parseRecipe(recipe_input);
+    
+    if (!RecipeParser::isValidRecipe(recipe)) {
+        std::cerr << "Error: Receta no válida" << std::endl;
+        return 1;
     }
-
+    
+    std::cout << "\nProcesando receta: " << recipe << std::endl;
+    
+    // Crear instancia de la API de nutrición
+    NutritionAPI nutrition_api(APP_ID, APP_KEY);
+    
+    // Obtener las calorías
+    double calories = nutrition_api.getTotalCalories(recipe);
+    
+    if (calories > 0) {
+        std::cout << "\n--- Resultado ---" << std::endl;
+        std::cout << "Calorías totales: " << calories << " kcal" << std::endl;
+    } else {
+        std::cout << "\nNo se pudieron obtener las calorías. Verifique la receta." << std::endl;
+        // Mostrar respuesta cruda para depuración
+        std::cout << "Respuesta de la API:" << std::endl;
+        std::cout << nutrition_api.getRawResponse(recipe) << std::endl;
+    }
+    
     return 0;
 }
