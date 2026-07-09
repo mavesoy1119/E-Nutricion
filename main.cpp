@@ -25,8 +25,8 @@ int main() {
     const std::string APP_ID = "66c863b9";
     const std::string APP_KEY = "3b797da8030d8bbace629fccab47de17";
     
-    std::cout << "=== e-nutrición - Calculadora de Calorías ===" << std::endl;
-    std::cout << "Ingrese una receta en inglés (ej: 1 cup rice, 10 oz chickpeas):" << std::endl;
+    std::cout << "=== e-nutricion - Calculadora de Calorias ===" << std::endl;
+    std::cout << "Ingrese una receta en ingles (ej: 1 cup rice, 10 oz chickpeas):" << std::endl;
     std::cout << "> ";
     
     std::string recipe_input;
@@ -36,7 +36,7 @@ int main() {
     std::string recipe = RecipeParser::parseRecipe(recipe_input);
     
     if (!RecipeParser::isValidRecipe(recipe)) {
-        std::cerr << "Error: Receta no válida" << std::endl;
+        std::cerr << "Error: Receta no valida" << std::endl;
         return 1;
     }
     
@@ -50,9 +50,9 @@ int main() {
     
     if (calories > 0) {
         std::cout << "\n--- Resultado ---" << std::endl;
-        std::cout << "Calorías totales: " << calories << " kcal" << std::endl;
+        std::cout << "Calorias totales: " << calories << " kcal" << std::endl;
     } else {
-        std::cout << "\nNo se pudieron obtener las calorías. Verifique la receta." << std::endl;
+        std::cout << "\nNo se pudieron obtener las calorias. Verifique la receta." << std::endl;
         // Mostrar respuesta cruda para depuración
         std::cout << "Respuesta de la API:" << std::endl;
         std::cout << nutrition_api.getRawResponse(recipe) << std::endl;
