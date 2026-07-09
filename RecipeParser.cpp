@@ -1,3 +1,23 @@
+/*
+    Clase: RecipeParser (Implementación)
+    Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+    Universidad del Valle
+
+    Descripción:
+    Implementación de los métodos de la clase RecipeParser.
+    Procesa la entrada del usuario eliminando espacios innecesarios
+    y validando que el contenido sea adecuado para la API.
+
+    Autores: 
+    Sarah Alejandra Villota (2437438)
+    Juan Angel Mavesoy  (2535293)
+
+    Correos: 
+    sarah.villota@correounivalle.edu.co
+    juan.mavesoy@correounivalle.edu.co
+
+    Fecha: Julio 2026
+*/
 #include "RecipeParser.h"
 #include <algorithm>
 #include <cctype>

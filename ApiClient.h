@@ -1,3 +1,33 @@
+/*
+    Clase: ApiClient
+    Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+    Universidad del Valle
+
+    Información CRC:
+        
+    Clase: ApiClient
+
+    Responsabilidades:
+        - Gestionar las solicitudes HTTP a la API de Edamam
+        - Manejar la codificación URL de los parámetros
+        - Procesar las respuestas de la API mediante callback
+        - Inicializar y limpiar los recursos de cURL
+
+    Colaboradores:
+        - Colabora con la biblioteca cURL (libcurl)
+        - Utiliza la clase string para manejo de texto
+        - Colabora con NutritionAPI (asociación)
+
+    Autores: 
+    Sarah Alejandra Villota (2437438)
+    Juan Angel Mavesoy  (2535293)
+
+    Correos: 
+    sarah.villota@correounivalle.edu.co
+    juan.mavesoy@correounivalle.edu.co
+
+    Fecha: Julio 2026
+*/
 #ifndef APICLIENT_H
 #define APICLIENT_H
 

@@ -1,3 +1,23 @@
+/*
+    Clase: ApiClient (Implementación)
+    Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+    Universidad del Valle
+
+    Descripción:
+    Implementación de los métodos de la clase ApiClient.
+    Maneja la comunicación con la API de Edamam usando cURL.
+    Proporciona una interfaz simple para obtener datos nutricionales.
+
+    Autores: 
+    Sarah Alejandra Villota (2437438)
+    Juan Angel Mavesoy  (2535293)
+
+    Correos: 
+    sarah.villota@correounivalle.edu.co
+    juan.mavesoy@correounivalle.edu.co
+
+    Fecha: Julio 2026
+*/
 #include "ApiClient.h"
 #include <iostream>
 #include <iomanip>

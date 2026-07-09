@@ -1,3 +1,23 @@
+# ============================================================
+# Makefile - Proyecto e-nutrición
+# Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+# Universidad del Valle
+#
+# Descripción:
+# Archivo de construcción para compilar el proyecto e-nutrición.
+# Define variables de compilación, dependencias y reglas para
+# construir, limpiar y ejecutar el programa.
+#
+# Autores: 
+# Sarah Alejandra Villota (2437438)
+# Juan Angel Mavesoy  (2535293)
+#
+# Correos: 
+# sarah.villota@correounivalle.edu.co
+# juan.mavesoy@correounivalle.edu.co
+#
+# Fecha: Julio 2026
+# ============================================================
 # Variables
 CXX = g++
 CXXFLAGS = -Wall -std=c++11

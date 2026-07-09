@@ -1,20 +1,31 @@
-/**
- * Proyecto: Nutricion
- * Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
- * Universidad del Valle
- *
- * Descripción:
- * Este proyecto permite trabajar con:
- * - Uso de clases
- * - Uso de bibliotecas (curl)
- * - Uso de APIs (Edamam)
- * - Reutilización de código
- * - Software modular y compatible con otro software
- *
- * Autor: [Tu Nombre]
- * Fecha: [Fecha Actual]
- */
+/*
+    Proyecto: e-nutrición
+    Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+    Universidad del Valle
 
+    Descripción:
+    Este proyecto permite calcular las calorías totales de una receta
+    utilizando la API de Edamam. Implementa un enfoque modular con
+    clases separadas para comunicación HTTP, parseo de datos y
+    procesamiento de entrada.
+
+    Características:
+    - Uso de clases y POO
+    - Uso de bibliotecas (curl)
+    - Uso de APIs (Edamam)
+    - Reutilización de código
+    - Software modular
+
+    Autores: 
+    Sarah Alejandra Villota (2437438)
+    Juan Angel Mavesoy  (2535293)
+
+    Correos: 
+    sarah.villota@correounivalle.edu.co
+    juan.mavesoy@correounivalle.edu.co
+
+    Fecha: Julio 2026
+*/
 #include <iostream>
 #include <string>
 #include "NutritionAPI.h"

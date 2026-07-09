@@ -1,3 +1,23 @@
+/*
+    Clase: NutritionAPI (Implementación)
+    Curso: Fundamentos de Programación Orientada a Objetos (FPOO)
+    Universidad del Valle
+
+    Descripción:
+    Implementación de los métodos de la clase NutritionAPI.
+    Procesa las respuestas de la API de Edamam y extrae información
+    nutricional relevante como calorías totales de una receta.
+
+    Autores: 
+    Sarah Alejandra Villota (2437438)
+    Juan Angel Mavesoy  (2535293)
+
+    Correos: 
+    sarah.villota@correounivalle.edu.co
+    juan.mavesoy@correounivalle.edu.co
+
+    Fecha: Julio 2026
+*/
 #include "NutritionAPI.h"
 #include <iostream>
 #include <regex>
